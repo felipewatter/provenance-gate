@@ -9,7 +9,7 @@ test('CLI rejects unsupported flags and missing required arguments',()=>{
 });
 test('CLI recognizes --help and --version independent of files',async()=>{
   let p=printer();assert.equal(await main(['--help'],p),0);assert.match(p.messages[0],/DSSE|signed|admission control/i);
-  p=printer();assert.equal(await main(['--version'],p),0);assert.equal(p.messages[0],'0.1.0');
+  p=printer();assert.equal(await main(['--version'],p),0);assert.equal(p.messages[0],JSON.parse(await readFile(new URL('../package.json',import.meta.url),'utf8')).version);
 });
 test('CLI verify JSON prints only structured status, not sensitive material',async()=>fixture(async f=>{
   const p=printer();const status=await main(['verify','--attestation',f.signed,'--policy',f.policy,'--artifact',f.p('release.tar.gz'),'--json'],p);

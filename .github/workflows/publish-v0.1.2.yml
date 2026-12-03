@@ -1,4 +1,4 @@
-name: Publish validated v0.1.1
+name: Publish validated v0.1.2
 on:
   workflow_run:
     workflows: ['CI']
@@ -7,7 +7,7 @@ on:
 permissions:
   contents: read
 concurrency:
-  group: provenance-gate-release-v0.1.1
+  group: provenance-gate-release-v0.1.2
   cancel-in-progress: false
 jobs:
   publish:
@@ -40,10 +40,10 @@ jobs:
           set -euo pipefail
           test "$(git rev-parse HEAD)" = "$TESTED_SHA"
           test "$(git ls-remote origin refs/heads/main | cut -f1)" = "$TESTED_SHA"
-          test "$(node -p 'require("./package.json").version')" = '0.1.1'
-          test "$(node -p 'require("./package-lock.json").version')" = '0.1.1'
-          if git ls-remote --tags origin refs/tags/v0.1.1 | grep -q .; then
-            if gh release view v0.1.1 --repo "$GH_REPO" >/dev/null 2>&1; then
+          test "$(node -p 'require("./package.json").version')" = '0.1.2'
+          test "$(node -p 'require("./package-lock.json").version')" = '0.1.2'
+          if git ls-remote --tags origin refs/tags/v0.1.2 | grep -q .; then
+            if gh release view v0.1.2 --repo "$GH_REPO" >/dev/null 2>&1; then
               echo 'Already published: release is immutable.'
               exit 0
             fi
@@ -65,8 +65,9 @@ jobs:
           TESTED_SHA: ${{ github.event.workflow_run.head_sha }}
         run: |
           set -euo pipefail
-          if gh release view v0.1.1 --repo "$GH_REPO" >/dev/null 2>&1; then exit 0; fi
-          { echo '# provenance-gate v0.1.1'; echo; echo 'Changes since v0.1.0:'; git log --format='- %s (%h)' v0.1.0..HEAD; } > release-notes.txt
-          gh release create v0.1.1 release-assets/* --repo "$GH_REPO" \
-            --target "$TESTED_SHA" --title 'provenance-gate v0.1.1' \
+          if gh release view v0.1.2 --repo "$GH_REPO" >/dev/null 2>&1; then exit 0; fi
+          { echo '# provenance-gate v0.1.2'; echo; echo 'Changes since v0.1.1:'; git log --format='- %s (%h)' v0.1.1..HEAD; } > release-notes.txt
+          test "$(git ls-remote origin refs/heads/main | cut -f1)" = "$TESTED_SHA"
+          gh release create v0.1.2 release-assets/* --repo "$GH_REPO" \
+            --target "$TESTED_SHA" --title 'provenance-gate v0.1.2' \
             --notes-file release-notes.txt --latest

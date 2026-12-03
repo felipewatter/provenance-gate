@@ -63,7 +63,7 @@ export async function main(argv = process.argv.slice(2), printer = console) {
     printer.error('Provenance Gate: invalid options. Use --help.'); return 2;
   }
   if (options.command === 'help') { printer.log(HELP); return 0; }
-  if (options.command === 'version') { printer.log('0.1.0'); return 0; }
+  if (options.command === 'version') { printer.log('0.1.2'); return 0; }
   try {
     let result;
     if (options.command === 'keygen') result = await generateKeys(options.private, options.public);
