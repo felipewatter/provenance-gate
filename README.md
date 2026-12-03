@@ -4,7 +4,7 @@
 
 **Controle criptográfico de admissão de releases com DSSE, Ed25519, atestações in-toto, políticas de proveniência e quórum de assinaturas.**
 
-> **Estado: v0.1.0 — projeto educacional/experimental de segurança da cadeia de suprimentos de software.** Sem auditoria independente. O uso do formato SLSA Provenance v1 **não significa** SLSA Level 1/2/3/4, proveniência de build validada externamente ou atestação keyless.
+> **Estado: projeto educacional/experimental de segurança da cadeia de suprimentos de software.** Consulte a [release atual](https://github.com/felipewatter/provenance-gate/releases/latest). Sem auditoria independente. O uso do formato SLSA Provenance v1 **não significa** SLSA Level 1/2/3/4, proveniência de build validada externamente ou atestação keyless.
 
 ## O problema
 
