@@ -1,5 +1,9 @@
 # Changelog
 
+## [0.1.2] - 2026-12-03
+
+- Align public documentation and CLI version with package metadata; no cryptographic policy changes.
+
 ## [0.1.0] — 2026-10-31
 
 - Implementação inicial de **Provenance Gate**, CLI para controles offline de procedência de artefatos.
